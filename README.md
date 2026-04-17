@@ -1,50 +1,67 @@
-# Welcome to your Expo app 👋
+# Mecenate Test App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Тестовое приложение ленты публикаций для платформы Mecenate.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🚀 Запуск
 
 ```bash
-npm run reset-project
+# Установка зависимостей
+npm install
+
+# Запуск в Expo Go
+npx expo start
+
+# Android
+npx expo run:android
+
+# iOS (только macOS)
+npx expo run:ios
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 📱 Возможности
 
-To learn more about developing your project with Expo, look at the following resources:
+- Лента публикаций с пагинацией
+- Pull-to-refresh
+- Лайки (оптимистичные обновления)
+- Платный контент (заглушка с кнопкой доната)
+- Обработка ошибок с повторной загрузкой
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 🛠 Стек
 
-Join our community of developers creating universal apps.
+- React Native + Expo SDK 52
+- TypeScript
+- MobX + React Query
+- Axios
+- Expo Router
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 📂 Структура
+
+```text
+src/
+├── api/          # API клиент и эндпоинты
+├── components/   # UI компоненты
+├── features/     # Модули (feed)
+├── hooks/        # Кастомные хуки
+├── stores/       # MobX сторы
+├── theme/        # Дизайн-токены
+├── types/        # TypeScript типы
+└── utils/        # Утилиты
+```
+
+---
+
+## 🔑 Авторизация
+
+API использует Bearer UUID. При первом запуске генерируется уникальный ID пользователя и сохраняется в AsyncStorage.
+
+---
+
+## 🌐 API
+
+<https://k8s.mectest.ru/test-app>
