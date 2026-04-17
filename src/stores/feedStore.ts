@@ -8,8 +8,6 @@ import { makeAutoObservable } from "mobx";
  * and methods actions. No need to write @observable and @action decorators.
  */
 export class FeedStore {
-  // === State ===
-
   posts: Post[] = [];
   isLoading = false;
   isRefreshing = false;
@@ -22,14 +20,23 @@ export class FeedStore {
     makeAutoObservable(this);
   }
 
-  // === Actions ===
-
   setPosts = (posts: Post[]) => {
     this.posts = posts;
   };
 
   appendPosts = (newPosts: Post[]) => {
     this.posts = [...this.posts, ...newPosts];
+  };
+
+  toggleLike = (postId: string, isLiked: boolean, likesCount: number) => {
+    const postIndex = this.posts.findIndex((p) => p.id === postId);
+    if (postIndex !== -1) {
+      this.posts[postIndex] = {
+        ...this.posts[postIndex],
+        isLiked,
+        likesCount,
+      };
+    }
   };
 
   setPagination = (hasNext: boolean, cursor: string | null) => {

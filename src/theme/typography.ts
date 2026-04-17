@@ -1,5 +1,4 @@
 export const typography = {
-  // Размеры шрифтов
   sizes: {
     xs: 12,
     sm: 14,
@@ -11,7 +10,6 @@ export const typography = {
     "4xl": 36,
   },
 
-  // Жирность
   weights: {
     regular: "400" as const,
     medium: "500" as const,
@@ -19,18 +17,16 @@ export const typography = {
     bold: "700" as const,
   },
 
-  // Высота строк
   lineHeights: {
     tight: 1.25,
     normal: 1.5,
     relaxed: 1.75,
   },
 
-  // Семейства шрифтов
   fonts: {
-    regular: "System",
-    medium: "System",
-    semibold: "System",
-    bold: "System",
+    regular: "Manrope-Regular",
+    medium: "Manrope-Medium",
+    semibold: "Manrope-SemiBold",
+    bold: "Manrope-Bold",
   },
 } as const;

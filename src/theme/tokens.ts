@@ -1,9 +1,7 @@
-// Единая точка входа для всех дизайн-токенов
 export { colors } from "./colors";
 export { spacing } from "./spacing";
 export { typography } from "./typography";
 
-// Общие стили для повторяющихся компонентов
 export const borderRadius = {
   sm: 4,
   md: 8,

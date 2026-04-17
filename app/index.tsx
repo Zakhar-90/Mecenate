@@ -1,27 +1,29 @@
+import { PostCard } from "@/components/feed";
 import { ErrorView } from "@/components/ui/ErrorView";
 import { Loader } from "@/components/ui/Loader";
 import { Screen } from "@/components/ui/Screen";
 import { useFeed } from "@/hooks/useFeed";
-import { colors, spacing, typography } from "@/theme/tokens";
+import { feedStore } from "@/stores/feedStore";
+import { colors, spacing } from "@/theme/tokens";
 import { observer } from "mobx-react-lite";
 import React from "react";
-import { FlatList, StyleSheet, Text } from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text } from "react-native";
+
+const SCREEN_BACKGROUND = "#EFF2F7";
 
 const FeedScreen = observer(() => {
-  const {
-    posts,
-    isLoading,
-    isRefreshing,
-    isLoadingMore,
-    error,
-    hasNextPage,
-    fetchNextPage,
-    refetch,
-  } = useFeed();
+  const { fetchNextPage, refetch } = useFeed();
+
+  const posts = feedStore.posts;
+  const isLoading = feedStore.isLoading;
+  const isRefreshing = feedStore.isRefreshing;
+  const isLoadingMore = feedStore.isLoadingMore;
+  const error = feedStore.error;
+  const hasNextPage = feedStore.hasNextPage;
 
   if (isLoading) {
     return (
-      <Screen>
+      <Screen backgroundColor={SCREEN_BACKGROUND}>
         <Loader fullScreen />
       </Screen>
     );
@@ -29,7 +31,7 @@ const FeedScreen = observer(() => {
 
   if (error) {
     return (
-      <Screen>
+      <Screen backgroundColor={SCREEN_BACKGROUND}>
         <ErrorView
           message="Не удалось загрузить публикации"
           onRetry={refetch}
@@ -39,13 +41,18 @@ const FeedScreen = observer(() => {
   }
 
   return (
-    <Screen>
+    <Screen backgroundColor={SCREEN_BACKGROUND}>
       <FlatList
         data={posts}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
-        refreshing={isRefreshing}
-        onRefresh={refetch}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={refetch}
+            tintColor={colors.primary}
+          />
+        }
         onEndReached={() => {
           if (hasNextPage && !isLoadingMore) {
             fetchNextPage();
@@ -55,14 +62,8 @@ const FeedScreen = observer(() => {
         ListFooterComponent={() =>
           isLoadingMore ? <Loader size="small" /> : null
         }
-        renderItem={({ item }) => (
-          <Text style={styles.postTitle}>
-            {item.title || `Пост от ${item.author.displayName}`}
-          </Text>
-        )}
-        ListEmptyComponent={
-          <Text style={styles.emptyText}>Публикаций пока нет</Text>
-        }
+        renderItem={({ item }) => <PostCard post={item} />}
+        ListEmptyComponent={<Text style={styles.empty}>Нет публикаций</Text>}
       />
     </Screen>
   );
@@ -70,21 +71,13 @@ const FeedScreen = observer(() => {
 
 const styles = StyleSheet.create({
   listContent: {
-    padding: spacing.base,
+    paddingTop: spacing.base,
+    paddingBottom: spacing.base,
   },
-  postTitle: {
-    fontSize: typography.sizes.base,
-    color: colors.text.primary,
-    padding: spacing.base,
-    backgroundColor: colors.surface,
-    marginBottom: spacing.sm,
-    borderRadius: 8,
-  },
-  emptyText: {
-    fontSize: typography.sizes.base,
-    color: colors.text.secondary,
+  empty: {
     textAlign: "center",
     marginTop: spacing["3xl"],
+    color: colors.text.secondary,
   },
 });
 

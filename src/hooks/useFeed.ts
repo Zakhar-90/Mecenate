@@ -4,18 +4,12 @@ import { PostsResponse } from "@/types/post";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-/**
- * Hook for working with the feed
- *
- * Combines:
- * - React Query (queries, caching, pagination)
- * - MobX (state synchronization for the UI)
- */
 export const useFeed = () => {
   const query = useInfiniteQuery<PostsResponse>({
     queryKey: ["feed"],
-    queryFn: ({ pageParam }) =>
-      fetchFeed({ cursor: pageParam as string | undefined }),
+    queryFn: async ({ pageParam }) => {
+      return fetchFeed({ cursor: pageParam as string | undefined });
+    },
     getNextPageParam: (lastPage) => lastPage.data.nextCursor,
     initialPageParam: undefined,
   });
@@ -34,7 +28,6 @@ export const useFeed = () => {
   useEffect(() => {
     if (data) {
       const allPosts = data.pages.flatMap((page) => page.data.posts);
-
       feedStore.setPosts(allPosts);
       feedStore.setPagination(
         data.pages[data.pages.length - 1]?.data.hasMore || false,
@@ -60,13 +53,8 @@ export const useFeed = () => {
   }, [error]);
 
   return {
-    posts: feedStore.posts,
-    isLoading: feedStore.isLoading,
-    isRefreshing: feedStore.isRefreshing,
-    isLoadingMore: feedStore.isLoadingMore,
-    error: feedStore.error,
-    hasNextPage: feedStore.hasNextPage,
     fetchNextPage,
+    hasNextPage,
     refetch,
   };
 };
